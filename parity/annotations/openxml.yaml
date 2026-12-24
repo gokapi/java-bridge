@@ -109,9 +109,18 @@ fixtures:
 
   large-attribute.docx:
     severity: cosmetic
-    summary: "Content-category §17.3.2.26: native preserves <w:bCs> on a non-complex-script run; Okapi drops it as moot. Renders identically."
-    spec_ref: "ECMA-376-1 §17.3.2.26; §17.3.2.16"
-    notes_anchor: verification-of-cosmetic-divergences-2026-05-16
+    summary: "Default-value colour §17.3.2.6: native keeps the source's <w:color w:val=\"000000\"> on a text box run; Okapi drops it. No style of the file sets a colour. Renders identically."
+    spec_ref: "ECMA-376-1 §17.3.2.6 (CT_Color)"
+
+  br.docx:
+    severity: cosmetic
+    summary: "Default-value colour §17.3.2.6: native keeps the source's <w:color w:val=\"000000\">; Okapi drops it. No style of the file sets a colour. Renders identically."
+    spec_ref: "ECMA-376-1 §17.3.2.6 (CT_Color)"
+
+  1440-default-formatting.docx:
+    severity: cosmetic
+    summary: "Default-value run properties: native keeps the source's <w:highlight w:val=\"none\">, <w:u w:val=\"none\"> and <w:cap w:val=\"none\">; Okapi drops them. No style of the file sets these properties. Renders identically."
+    spec_ref: "ECMA-376-1 §17.3.2.15 (CT_Highlight); §17.3.2.40 (CT_Underline)"
 
   MissingPara.docx:
     severity: cosmetic
@@ -155,12 +164,6 @@ fixtures:
     spec_ref: "ECMA-376-1 §17.3.2.26"
     notes_anchor: verification-of-cosmetic-divergences-2026-05-16
 
-  899.docx:
-    severity: cosmetic
-    summary: "Content-category §17.3.2.26: native preserves <w:rtl> on runs whose text has no complex-script (RTL) characters; Okapi drops it as moot. <w:rtl> only affects bidirectional layout of complex-script glyphs the run does not contain; renders identically."
-    spec_ref: "ECMA-376-1 §17.3.2.26; §17.3.2.30 (CT_OnOff rtl)"
-    notes_anchor: verification-of-cosmetic-divergences-2026-05-16
-
   947-cs.docx:
     severity: cosmetic
     summary: "Content-category §17.3.2.26: for complex-script text Okapi drops the non-complex toggles <w:b>/<w:i> (moot for complex-script glyphs) and keeps <w:rtl>; native preserves the source's inline toggles. Renders identically."
@@ -191,22 +194,10 @@ fixtures:
     spec_ref: "ECMA-376-1 §17.3.2.26; §17.3.2.1"
     notes_anchor: verification-of-cosmetic-divergences-2026-05-16
 
-  1311.docx:
-    severity: cosmetic
-    summary: "Color/theme-color clarification + content-category: native preserves the source <w:color> token and inline <w:b>/<w:bCs> while Okapi resolves the theme color to its concrete RGB and drops the moot complex-script bold. Both denote the same rendered colour and weight."
-    spec_ref: "ECMA-376-1 §17.3.2.6 (CT_Color); §17.3.2.26"
-    notes_anchor: verification-of-cosmetic-divergences-2026-05-16
-
   834.docx:
     severity: cosmetic
     summary: "Underline resolution §17.3.2.40: native preserves the source <w:u w:val=\"single\"> while Okapi resolves the style chain to <w:u w:val=\"none\"> for this footnote run. A genuine style-chain underline resolution difference; the dominant content compares clean and renders per each engine's resolution."
     spec_ref: "ECMA-376-1 §17.3.2.40 (CT_Underline)"
-    notes_anchor: verification-of-cosmetic-divergences-2026-05-16
-
-  TestLTinsideBoxFails.docx:
-    severity: cosmetic
-    summary: "Underline resolution §17.3.2.40: native preserves <w:u w:val=\"single\"> while Okapi resolves to <w:u w:val=\"none\"> inside a textbox run. Style-chain underline resolution difference; same translatable content."
-    spec_ref: "ECMA-376-1 §17.3.2.40"
     notes_anchor: verification-of-cosmetic-divergences-2026-05-16
 
   830-2.docx:
